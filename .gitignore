@@ -1,0 +1,8 @@
+# OpenCode / system artifacts
+ses_*.json
+*.log
+.DS_Store
+
+# Local development server files
+.vite/
+node_modules/
