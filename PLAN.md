@@ -92,6 +92,8 @@ subjects/
 
 Сайт опубликован: **https://ivan255mhz.github.io/Nikita/**
 Страница русского языка: **https://ivan255mhz.github.io/Nikita/subjects/russian/**
+Страница языков: **https://ivan255mhz.github.io/Nikita/subjects/languages/**
+Курс английского языка: **https://ivan255mhz.github.io/Nikita/subjects/english/**
 
 На опубликованной версии проверены загрузка данных, навигация, упражнения,
 сохранение статистики в `localStorage`, адаптивная вёрстка и отсутствие ошибок
