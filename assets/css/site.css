@@ -2081,6 +2081,8 @@ mark {
 .letter-btn[data-type="vowel"] .letter-upper { color: var(--accent); }
 .letter-btn[data-type="consonant"] .letter-upper { color: var(--blue); }
 .letter-btn[data-type="sign"] .letter-upper { color: var(--muted); }
+.letter-btn[data-type="initial"] .letter-upper { color: var(--blue); }
+.letter-btn[data-type="tone"] .letter-upper { color: var(--accent); }
 
 .letter-lower {
   font-family: var(--serif);
@@ -2165,6 +2167,16 @@ mark {
 .type-sign {
   background: var(--surface-2);
   color: var(--muted);
+}
+
+.type-initial {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.type-tone {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .letter-num {

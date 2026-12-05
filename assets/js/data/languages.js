@@ -125,6 +125,7 @@
       greeting: '你好!',
       pronunciation: 'nǐ hǎo',
       note: 'Иероглифы и тоны. Начните с произношения и базовых знаков.',
+      course: '../chinese/',
       phrases: [
         { native: '你好', ru: 'Привет', transcription: 'ни ха́о' },
         { native: '谢谢', ru: 'Спасибо', transcription: 'сесе́' },
