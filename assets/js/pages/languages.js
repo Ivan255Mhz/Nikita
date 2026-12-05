@@ -139,6 +139,10 @@
         '<span>Ваш ориентир: ' + escapeAttr(level.label.toLowerCase()) + ' · ' + escapeAttr(goal.label.toLowerCase()) + '</span>' +
         '<p>' + escapeAttr(levelHint) + ' ' + escapeAttr(goalHint) + '</p>' +
       '</div>' +
+      (language.course
+        ? '<a class="btn btn-primary btn-sm language-course-link" href="' + escapeAttr(language.course) +
+          '">Открыть полный курс <span aria-hidden="true">→</span></a>'
+        : '') +
       '<button class="btn btn-ghost btn-sm" id="clearLanguage" type="button">Сбросить выбор</button>';
   }
 

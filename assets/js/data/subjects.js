@@ -56,11 +56,12 @@
       id: 'english',
       title: 'Английский язык',
       shortTitle: 'Английский',
-      description: 'Лексика, грамматика и аудирование по уровням.',
+      description: 'Правила, упражнения, словарь с транскрипцией и алфавит.',
       icon: 'En',
       tone: 'amber',
-      status: 'planned',
-      note: 'В планах'
+      status: 'preview',
+      href: 'subjects/english/',
+      note: 'Курс доступен'
     },
     {
       id: 'chemistry',

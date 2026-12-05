@@ -1899,10 +1899,19 @@ mark {
 }
 
 .word-title {
-  margin-bottom: 7px;
+  margin-bottom: 4px;
   font-size: 1.4rem;
   line-height: 1.25;
   letter-spacing: -.01em;
+}
+
+.word-transcription {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--blue);
+  font-size: .74rem;
+  font-weight: 750;
+  letter-spacing: .01em;
 }
 
 .word-meaning {
@@ -5054,6 +5063,11 @@ mark {
 
 #clearLanguage {
   margin-top: 3px;
+}
+
+.language-course-link {
+  display: inline-flex;
+  margin: 0 8px 10px 0;
 }
 
 .phrasebook-panel {

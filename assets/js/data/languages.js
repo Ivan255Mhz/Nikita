@@ -29,6 +29,7 @@
       greeting: 'Hello!',
       pronunciation: '[həˈləʊ]',
       note: 'Самый частый выбор для старта: много материалов и простая база.',
+      course: '../english/',
       phrases: [
         { native: 'Hello', ru: 'Привет', transcription: 'хэлло́у' },
         { native: 'Thank you', ru: 'Спасибо', transcription: 'сэ́нк ю' },

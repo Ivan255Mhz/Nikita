@@ -25,7 +25,8 @@
       preferences: {
         difficulty: 'all',
         language: '',
-        languageProfiles: {}
+        languageProfiles: {},
+        courseDifficulty: {}
       },
       subjects: {},
       customSubjects: []
@@ -159,7 +160,10 @@
       preferences: {
         difficulty: raw.preferences && raw.preferences.difficulty ? raw.preferences.difficulty : 'all',
         language: raw.preferences && typeof raw.preferences.language === 'string' ? raw.preferences.language : '',
-        languageProfiles: normalizeLanguageProfiles(raw.preferences && raw.preferences.languageProfiles)
+        languageProfiles: normalizeLanguageProfiles(raw.preferences && raw.preferences.languageProfiles),
+        courseDifficulty: raw.preferences && raw.preferences.courseDifficulty && typeof raw.preferences.courseDifficulty === 'object'
+          ? { ...raw.preferences.courseDifficulty }
+          : {}
       },
       subjects,
       customSubjects
@@ -343,6 +347,17 @@
     return next;
   }
 
+  function getCourseDifficulty(courseId, fallback) {
+    const values = cache.preferences && cache.preferences.courseDifficulty;
+    return values && values[courseId] ? values[courseId] : (fallback || 'all');
+  }
+
+  function setCourseDifficulty(courseId, level) {
+    cache.preferences.courseDifficulty = cache.preferences.courseDifficulty || {};
+    cache.preferences.courseDifficulty[courseId] = level;
+    persist();
+  }
+
   function getPreference(key, fallback) {
     return cache.preferences && cache.preferences[key] !== undefined ? cache.preferences[key] : fallback;
   }
@@ -386,6 +401,8 @@
     removeCustomSubject,
     getLanguageProfile,
     setLanguageProfile,
+    getCourseDifficulty,
+    setCourseDifficulty,
     getPreference,
     setPreference,
     resetSubject,
