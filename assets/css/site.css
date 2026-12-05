@@ -3980,20 +3980,44 @@ mark {
   text-decoration: underline;
 }
 
-.stat-overall .accuracy-ring {
+.accuracy-ring {
   --value: 0;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
   width: 96px;
   height: 96px;
+  border-radius: 50%;
   background: conic-gradient(var(--accent) calc(var(--value) * 1%), var(--surface-2) 0);
+  transition: background .35s ease;
 }
 
-.stat-overall .accuracy-ring > div {
+.accuracy-ring > div {
+  display: grid;
+  place-items: center;
   width: 70px;
   height: 70px;
+  border-radius: 50%;
+  background: var(--surface);
+  text-align: center;
 }
 
-.stat-overall .accuracy-ring strong {
+.accuracy-ring strong {
+  display: block;
+  font-family: var(--serif);
   font-size: 1.15rem;
+  line-height: 1;
+}
+
+.accuracy-ring span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
 
 .stat-note {
@@ -4152,6 +4176,11 @@ mark {
   .stat-overall {
     flex-direction: row;
     align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .stat-overall .stat-note {
+    margin: 0;
   }
 }
 
