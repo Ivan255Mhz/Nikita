@@ -52,10 +52,11 @@ python -m http.server 4180
 
 ## GitHub Pages
 
-Сайт статический, поэтому его можно публиковать из корня ветки `main` без сборки.
+Сайт статический и публикуется из корня ветки `main` без сборки.
 Файл `.nojekyll` отключает обработку Jekyll.
 
-Адрес публикации: `https://ivan255mhz.github.io/Nikita/`.
+- Дашборд: **https://ivan255mhz.github.io/Nikita/**
+- Русский язык: **https://ivan255mhz.github.io/Nikita/subjects/russian/**
 
 ## Как добавить предмет
 
