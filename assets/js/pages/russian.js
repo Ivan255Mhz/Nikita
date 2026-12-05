@@ -22,7 +22,6 @@
   const TOPICS = DATA.topics;
   const SUBJECT_ID = 'russian';
 
-  const root = document.documentElement;
   const store = StudyHub.store;
 
   if (store && store.touchSubject) store.touchSubject(SUBJECT_ID);
@@ -891,28 +890,6 @@
   if (letterDialog) {
     letterDialog.addEventListener('click', (event) => {
       if (event.target === letterDialog) letterDialog.close();
-    });
-  }
-
-  function speakText(text) {
-    if (!('speechSynthesis' in window) || !text) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'ru-RU';
-    utterance.rate = 0.82;
-    const voices = window.speechSynthesis.getVoices();
-    const russian = voices.find((voice) => voice.lang && voice.lang.toLowerCase().startsWith('ru'));
-    if (russian) utterance.voice = russian;
-    window.speechSynthesis.speak(utterance);
-  }
-
-  if (!('speechSynthesis' in window)) {
-    root.classList.add('no-speech');
-  } else {
-    document.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-speak]');
-      if (!button) return;
-      speakText(button.dataset.speak);
     });
   }
 

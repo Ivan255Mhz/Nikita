@@ -7,6 +7,8 @@
   const MAX_SESSIONS = 12;
   const MAX_CUSTOM_SUBJECTS = 24;
   const TONES = ['clay', 'blue', 'green', 'teal', 'amber', 'violet', 'rose'];
+  const LANGUAGE_LEVELS = ['start', 'basic', 'medium', 'advanced'];
+  const LANGUAGE_GOALS = ['travel', 'work', 'study', 'self'];
 
   const listeners = new Set();
 
@@ -22,7 +24,8 @@
       updatedAt: stamp,
       preferences: {
         difficulty: 'all',
-        language: ''
+        language: '',
+        languageProfiles: {}
       },
       subjects: {},
       customSubjects: []
@@ -47,6 +50,24 @@
       tone,
       createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : now()
     };
+  }
+
+  function normalizeLanguageProfile(raw) {
+    const profile = raw && typeof raw === 'object' ? raw : {};
+    return {
+      level: LANGUAGE_LEVELS.includes(profile.level) ? profile.level : 'start',
+      goal: LANGUAGE_GOALS.includes(profile.goal) ? profile.goal : 'self'
+    };
+  }
+
+  function normalizeLanguageProfiles(raw) {
+    const profiles = {};
+    if (!raw || typeof raw !== 'object') return profiles;
+    Object.keys(raw).forEach((id) => {
+      if (!/^[a-z]{2}$/.test(id)) return;
+      profiles[id] = normalizeLanguageProfile(raw[id]);
+    });
+    return profiles;
   }
 
   function emptySubject() {
@@ -137,7 +158,8 @@
       updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : base.updatedAt,
       preferences: {
         difficulty: raw.preferences && raw.preferences.difficulty ? raw.preferences.difficulty : 'all',
-        language: raw.preferences && typeof raw.preferences.language === 'string' ? raw.preferences.language : ''
+        language: raw.preferences && typeof raw.preferences.language === 'string' ? raw.preferences.language : '',
+        languageProfiles: normalizeLanguageProfiles(raw.preferences && raw.preferences.languageProfiles)
       },
       subjects,
       customSubjects
@@ -306,6 +328,21 @@
     return true;
   }
 
+  function getLanguageProfile(languageId) {
+    const profiles = cache.preferences && cache.preferences.languageProfiles;
+    return normalizeLanguageProfile(profiles && profiles[languageId]);
+  }
+
+  function setLanguageProfile(languageId, patch = {}) {
+    if (!/^[a-z]{2}$/.test(languageId)) return normalizeLanguageProfile({});
+    const current = getLanguageProfile(languageId);
+    const next = normalizeLanguageProfile({ ...current, ...patch });
+    cache.preferences.languageProfiles = cache.preferences.languageProfiles || {};
+    cache.preferences.languageProfiles[languageId] = next;
+    persist();
+    return next;
+  }
+
   function getPreference(key, fallback) {
     return cache.preferences && cache.preferences[key] !== undefined ? cache.preferences[key] : fallback;
   }
@@ -347,6 +384,8 @@
     findCustomSubject,
     addCustomSubject,
     removeCustomSubject,
+    getLanguageProfile,
+    setLanguageProfile,
     getPreference,
     setPreference,
     resetSubject,

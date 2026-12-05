@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f2735'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23f6f2ea'%3E%D0%9F%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../../assets/css/site.css?v=9">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=10">
   <script src="../../assets/js/core/theme-init.js"></script>
 </head>
 <body>
@@ -51,7 +51,7 @@
           <div>
             <p class="eyebrow"><span class="eyebrow-dot"></span> Предмет · языки</p>
             <h1>Какой язык учим?</h1>
-            <p class="languages-lead">Выберите направление — кабинет запомнит его в этом браузере и покажет, с чего начать. Упражнения и словари появятся в следующих обновлениях.</p>
+            <p class="languages-lead">Выберите направление, уровень и цель — кабинет запомнит настройки в этом браузере. Начните с мини-разговорника, а упражнения появятся в следующих обновлениях.</p>
           </div>
           <div class="languages-count" aria-label="Доступно языков">
             <strong>8</strong>
@@ -73,11 +73,24 @@
             <div class="language-grid" id="languageGrid" role="group" aria-label="Выбор языка"></div>
             <noscript><p class="no-js-note">Для выбора языка нужен JavaScript.</p></noscript>
 
-            <p class="language-note">Сейчас здесь только выбор направления. Следующий этап — словари, произношение и упражнения по каждому языку.</p>
+            <p class="language-note">Мини-разговорник уже доступен. Полные словари и упражнения появятся в следующих обновлениях.</p>
           </div>
 
           <aside class="language-preview" id="languagePreview" aria-live="polite" aria-label="Выбранный язык"></aside>
         </div>
+
+        <section class="phrasebook-panel" id="phrasebookPanel" aria-labelledby="phrasebookTitle" hidden>
+          <div class="phrasebook-head">
+            <div>
+              <p class="eyebrow"><span>Словарь · произношение</span></p>
+              <h2 id="phrasebookTitle">Мини-разговорник</h2>
+              <p class="phrasebook-lead" id="phrasebookLead"></p>
+            </div>
+            <span class="phrasebook-count" id="phrasebookCount">6 фраз</span>
+          </div>
+          <ul class="phrasebook-list" id="phrasebookList" aria-live="polite"></ul>
+          <p class="phrasebook-note">Произношение передано русскими буквами для первого знакомства. Точные звуки лучше проверять по аудио.</p>
+        </section>
       </div>
     </section>
   </main>
@@ -102,10 +115,11 @@
     </div>
   </footer>
 
-  <script src="../../assets/js/core/utils.js?v=9" defer></script>
-  <script src="../../assets/js/core/storage.js?v=9" defer></script>
-  <script src="../../assets/js/core/ui.js?v=9" defer></script>
-  <script src="../../assets/js/data/languages.js?v=9" defer></script>
-  <script src="../../assets/js/pages/languages.js?v=9" defer></script>
+  <script src="../../assets/js/core/utils.js?v=10" defer></script>
+  <script src="../../assets/js/core/storage.js?v=10" defer></script>
+  <script src="../../assets/js/core/ui.js?v=10" defer></script>
+  <script src="../../assets/js/core/speech.js?v=10" defer></script>
+  <script src="../../assets/js/data/languages.js?v=10" defer></script>
+  <script src="../../assets/js/pages/languages.js?v=10" defer></script>
 </body>
 </html>
