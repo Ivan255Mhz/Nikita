@@ -3,34 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Русский язык — правила, упражнения, слова и алфавит</title>
-  <meta name="description" content="Интерактивный сайт по русскому языку: правила с примерами, упражнения с проверкой, словарные слова и алфавит.">
+  <title>Русский язык — По полочкам</title>
+  <meta name="description" content="Русский язык в учебном кабинете «По полочкам»: правила с примерами, упражнения с проверкой, словарные слова и алфавит.">
   <meta name="theme-color" content="#f6f2ea">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f2735'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23f6f2ea'%3E%D0%AF%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('rus-theme');
-        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {}
-    })();
-  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f2735'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23f6f2ea'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=6">
+  <script src="../../assets/js/core/theme-init.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">Я</span>
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">П</span>
         <span class="brand-text">
-          <strong>Русский язык</strong>
-          <span>учимся с интересом</span>
+          <strong>По полочкам</strong>
+          <span>учебный кабинет</span>
         </span>
       </a>
 
@@ -57,7 +49,8 @@
     <section class="hero" id="top">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> Интерактивный учебник</p>
+          <p class="subject-back"><a href="../../index.html">← Все предметы</a></p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Предмет · русский язык</p>
           <h1>Русский язык — <br><em>с интересом</em><br>и по полочкам</h1>
           <p class="hero-lead">Правила без скучной зубрёжки, упражнения с мгновенной проверкой, словарные слова и алфавит. Всё важное — в одном месте.</p>
           <div class="hero-actions">
@@ -88,7 +81,7 @@
           </div>
           <div class="flashcard flashcard-mini flashcard-quote">
             <span class="quote-mark">«</span>
-            <p>Учиться — всегда пригодится.</p>
+            <p>Учиться — дело полезное.</p>
           </div>
           <div class="alphabet-badge"><strong>33</strong><span>буквы<br>алфавита</span></div>
         </div>
@@ -167,7 +160,7 @@
                 <li><b>-лаг- / -лож-</b>: перед <b>г</b> — а (предлаг<mark>а</mark>ть), перед <b>ж</b> — о (предл<mark>о</mark>жить).</li>
                 <li><b>-раст- / -ращ- / -рос-</b>: перед <b>ст</b> и <b>щ</b> — а (р<mark>а</mark>сти), перед <b>с</b> — о (выр<mark>о</mark>с).</li>
                 <li><b>-кас- / -кос-</b>: есть суффикс -а- после корня — а (кас<mark>а</mark>ться), нет — о (коснуться).</li>
-                <li><b>-бер- / -бир-</b>: перед суффиксом -а- пишется и (собирать), иначе е (собрать).</li>
+                <li><b>-бер- / -бир-</b>: если после корня есть суффикс -а-, пишется <b>и</b> (собирать, забирать), иначе — <b>е</b> (соберу, заберу).</li>
               </ul>
               <p class="rule-tip"><strong>Исключения:</strong> росток, Ростов, ростовщик, отрасль.</p>
             </div>
@@ -239,9 +232,9 @@
               <p><b>НЕ</b> с глаголами пишется раздельно. Слитно — только если слово без НЕ не употребляется.</p>
               <ul class="rule-examples">
                 <li>не знал, не пришёл, не буду</li>
-                <li>ненавидеть, недоумевать, недомогать</li>
+                <li>ненавидеть, недоумевать</li>
               </ul>
-              <p class="rule-tip"><strong>Сравните:</strong> «недостаёт» — не хватает, «не достаёт» — не дотягивается.</p>
+              <p class="rule-tip"><strong>Отдельно:</strong> с приставкой <b>недо-</b> глаголы пишутся слитно: недоспать, недоесть. «Недостаёт» — «не хватает», а «не достаёт» — «не дотягивается».</p>
             </div>
           </details>
           <details class="rule" data-category="orthography">
@@ -274,10 +267,10 @@
             <div class="rule-body">
               <p>В корне после ж, ш, ч, щ под ударением пишется <b>Ё</b>, если можно подобрать однокоренное слово с <b>Е</b>. Если такого слова нет — пишем <b>О</b>.</p>
               <ul class="rule-examples">
-                <li>ш<mark>ё</mark>лк — шелка, ч<mark>ё</mark>рный — чернеть, ж<mark>ё</mark>лтый — желтеть</li>
+                <li>ш<mark>ё</mark>лк — шелка́, ч<mark>ё</mark>рный — чернеть, ж<mark>ё</mark>лтый — желтеть</li>
                 <li>ш<mark>о</mark>рох, ш<mark>о</mark>в, капюш<mark>о</mark>н, крыж<mark>о</mark>вник</li>
               </ul>
-              <p class="rule-tip"><strong>Запомните:</strong> в заимствованных словах чаще пишется О: шоссе, шоколад, жокей.</p>
+              <p class="rule-tip"><strong>Слова для запоминания:</strong> шоссе́, шокола́д, жоке́й. Здесь ударение падает на другой слог, поэтому это не проверочные примеры для ударной гласной в корне.</p>
             </div>
           </details>
 
@@ -346,13 +339,13 @@
               <span class="rule-toggle" aria-hidden="true"></span>
             </summary>
             <div class="rule-body">
-              <p>Деепричастный оборот и одиночное деепричастие в предложении всегда выделяются запятыми.</p>
+              <p>Деепричастный оборот и одиночное деепричастие обычно выделяются запятыми.</p>
               <ul class="rule-examples">
                 <li>Он шёл, напевая песню.</li>
                 <li>Улыбаясь, она открыла дверь.</li>
                 <li>Дети, устав от прогулки, вернулись домой.</li>
               </ul>
-              <p class="rule-tip"><strong>Помните:</strong> деепричастие обозначает добавочное действие того же лица, что и основной глагол.</p>
+              <p class="rule-tip"><strong>Не обособляются:</strong> деепричастия, ставшие наречиями (<em>стоя, молча, нехотя, лёжа</em>), и фразеологизмы (<em>спустя рукава, сломя голову</em>). Деепричастие обозначает добавочное действие того же лица, что и основной глагол.</p>
             </div>
           </details>
           <details class="rule" data-category="punctuation">
@@ -364,11 +357,11 @@
               <span class="rule-toggle" aria-hidden="true"></span>
             </summary>
             <div class="rule-body">
-              <p>Тире ставится, если подлежащее и сказуемое выражены существительными в именительном падеже или инфинитивами.</p>
+              <p>Тире ставится, если подлежащее и сказуемое выражены существительными в именительном падеже, инфинитивами или сочетанием «существительное + инфинитив».</p>
               <ul class="rule-examples">
                 <li>Москва — столица России.</li>
-                <li>Учиться — всегда пригодится.</li>
-                <li>Книга — источник знаний.</li>
+                <li>Учиться — дело полезное.</li>
+                <li>Наш долг — защищать Родину.</li>
               </ul>
               <p class="rule-tip"><strong>Тире не ставится,</strong> если подлежащее — личное местоимение («Он врач») или перед сказуемым стоит НЕ («Бедность не порок»).</p>
             </div>
@@ -389,7 +382,7 @@
                 <li>Солнце село, но было ещё светло.</li>
                 <li>Открылась дверь, и в комнату вошёл гость.</li>
               </ul>
-              <p class="rule-tip"><strong>Не путайте:</strong> при однородных сказуемых запятая не нужна — «Ветер стих и утих».</p>
+              <p class="rule-tip"><strong>Оговорка:</strong> запятая не ставится при общем второстепенном члене или общей частице — «В саду росли яблони и зрели сливы». При однородных сказуемых запятая тоже не нужна: «Ветер стих и утих».</p>
             </div>
           </details>
 
@@ -420,7 +413,7 @@
               <span class="rule-toggle" aria-hidden="true"></span>
             </summary>
             <div class="rule-body">
-              <p><b>I спряжение:</b> -ешь, -ет, -ем, -ете, -ут/-ют. <b>II спряжение:</b> -ишь, -ит, -им, -ите, -ат/-ят. Спряжение определяют по инфинитиву.</p>
+              <p><b>I спряжение:</b> -ешь, -ет, -ем, -ете, -ут/-ют. <b>II спряжение:</b> -ишь, -ит, -им, -ите, -ат/-ят. При безударных личных окончаниях спряжение определяют по инфинитиву; при ударных — по окончанию (<em>лети́шь, лети́т</em> — II).</p>
               <ul class="rule-examples">
                 <li>пиш<mark>е</mark>шь (писать, I), чита<mark>е</mark>т (читать, I)</li>
                 <li>говор<mark>и</mark>шь (говорить, II), смотр<mark>и</mark>т (смотреть, II)</li>
@@ -459,7 +452,7 @@
               <p>Грамматическая основа — это <b>подлежащее</b> (кто? что?) и <b>сказуемое</b> (что делает? что такое?).</p>
               <ul class="rule-examples">
                 <li>Дети играют в саду. — Дети (подлежащее), играют (сказуемое).</li>
-                <li>Москва — столица России. — Москва, столица России.</li>
+                <li>Москва — столица России. — Москва (подлежащее), столица России (сказуемое).</li>
               </ul>
               <p class="rule-tip"><strong>Сказуемое</strong> может быть простым глагольным, составным глагольным или составным именным.</p>
             </div>
@@ -479,7 +472,7 @@
                 <li>Маленький котёнок спал в корзине.</li>
                 <li>Маленький — определение, в корзине — обстоятельство.</li>
               </ul>
-              <p class="rule-tip"><strong>Сравните:</strong> вижу (что?) дом — дополнение; вижу (какой?) новый дом — определение.</p>
+              <p class="rule-tip"><strong>Сравните:</strong> «вижу (что?) дом» — дом — дополнение; «вижу (какой?) новый дом» — слово «новый» — определение, а «дом» остаётся дополнением.</p>
             </div>
           </details>
 
@@ -531,6 +524,20 @@
                 <span class="set-badge" aria-hidden="true"></span>
               </button>
             </div>
+            <div class="difficulty-card">
+              <div class="difficulty-head">
+                <span>Сложность</span>
+                <strong id="difficultyValue">Все уровни</strong>
+              </div>
+              <div class="difficulty-options" id="difficultyOptions" role="group" aria-label="Сложность упражнений">
+                <button type="button" data-level="all" aria-pressed="true">Все</button>
+                <button type="button" data-level="basic" aria-pressed="false">База</button>
+                <button type="button" data-level="medium" aria-pressed="false">Средний</button>
+                <button type="button" data-level="hard" aria-pressed="false">Сложный</button>
+              </div>
+              <p class="difficulty-note" id="difficultyNote"></p>
+            </div>
+
             <div class="exercise-tip">
               <span class="tip-label">Совет</span>
               <p>Не спешите. Ошибка — это не провал, а хороший повод вспомнить правило.</p>
@@ -543,6 +550,48 @@
               <p class="quiz-loading">Загружаем упражнение…</p>
             </div>
             <noscript><p class="no-js-note">Для выполнения упражнений нужен JavaScript.</p></noscript>
+          </div>
+        </div>
+
+        <div class="progress-panel" id="progress" aria-labelledby="progressTitle">
+          <div class="progress-panel-head">
+            <div>
+              <p class="eyebrow"><span>Аналитика</span></p>
+              <h3 id="progressTitle">Мой прогресс</h3>
+              <p class="progress-lead">Ответы сохраняются в вашем браузере. Слабые темы показывают, что стоит повторить.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="resetProgress" type="button">Сбросить статистику</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card stat-overall">
+              <p class="stat-label">Общая точность</p>
+              <div class="accuracy-ring" id="accuracyRing" style="--value:0">
+                <div><strong id="accuracyValue">—</strong><span>верно</span></div>
+              </div>
+              <p class="stat-note" id="overallMeta">Пока нет ответов. Пройдите первое упражнение.</p>
+            </article>
+
+            <article class="stat-card stat-sets">
+              <div class="stat-card-head">
+                <p class="stat-label">По разделам</p>
+                <a href="#exercises">К упражнениям</a>
+              </div>
+              <ul class="set-stats" id="setStats"></ul>
+            </article>
+
+            <article class="stat-card stat-wide">
+              <div class="stat-card-head">
+                <p class="stat-label">Что подучить</p>
+                <a href="#rules">К правилам</a>
+              </div>
+              <ul class="weak-topics" id="weakTopics"></ul>
+            </article>
+
+            <article class="stat-card stat-history">
+              <p class="stat-label">Последние тренировки</p>
+              <ol class="session-list" id="recentSessions"></ol>
+            </article>
           </div>
         </div>
       </div>
@@ -621,22 +670,29 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true">Я</span>
-        <div>
-          <strong>Русский язык</strong>
-          <p>Учимся с интересом — каждый день понемногу.</p>
-        </div>
+        <a class="brand brand--footer" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">П</span>
+          <span>
+            <strong>По полочкам</strong>
+            <p>Русский язык — учимся понемногу.</p>
+          </span>
+        </a>
       </div>
       <nav class="footer-nav" aria-label="Навигация в подвале">
         <a href="#rules">Правила</a>
         <a href="#exercises">Упражнения</a>
         <a href="#vocabulary">Слова</a>
         <a href="#alphabet">Алфавит</a>
+        <a href="../../index.html">Все предметы</a>
       </nav>
-      <p class="footer-note">© <span id="year">2026</span> · Материалы можно использовать на уроках и дома.</p>
+      <p class="footer-note">© <span id="year">2026</span> · Прогресс хранится локально в вашем браузере.</p>
     </div>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="../../assets/js/core/utils.js?v=6" defer></script>
+  <script src="../../assets/js/core/storage.js?v=6" defer></script>
+  <script src="../../assets/js/core/ui.js?v=6" defer></script>
+  <script src="../../assets/js/data/russian.js?v=6" defer></script>
+  <script src="../../assets/js/pages/russian.js?v=6" defer></script>
 </body>
 </html>

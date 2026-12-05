@@ -14,7 +14,12 @@
       tone: 'clay',
       status: 'active',
       href: 'subjects/russian/',
-      meta: ['21 правило', '20 заданий', '76 слов', '33 буквы']
+      meta: ['21 правило', '20 заданий', '76 слов', '33 буквы'],
+      sets: [
+        { id: 'orthography', title: 'Орфография' },
+        { id: 'punctuation', title: 'Пунктуация' },
+        { id: 'stress', title: 'Ударение' }
+      ]
     },
     {
       id: 'languages',
