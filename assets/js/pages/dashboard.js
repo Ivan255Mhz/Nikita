@@ -10,11 +10,14 @@
   const setDefinitions = activeSubject && Array.isArray(activeSubject.sets)
     ? activeSubject.sets
     : [];
+  const store = StudyHub.store;
+
+  /* ---------- Предметы ---------- */
 
   function renderActiveSubject() {
     const container = $('#activeSubject');
     if (!container || !activeSubject) return;
-    const stats = StudyHub.store.getSubject(RUSSIAN_ID);
+    const stats = store.getSubject(RUSSIAN_ID);
     const accuracy = percent(stats.totals.correct, stats.totals.answered);
 
     container.innerHTML =
@@ -44,17 +47,52 @@
 
     grid.innerHTML = subjects
       .filter((subject) => subject.status !== 'active')
-      .map((subject) =>
-        '<article class="subject-card is-planned" data-tone="' + escapeAttr(subject.tone) + '">' +
+      .map((subject) => {
+        const isAvailable = Boolean(subject.href);
+        const tag = isAvailable ? 'a' : 'article';
+        const href = isAvailable ? ' href="' + escapeAttr(subject.href) + '"' : '';
+        return '<' + tag + ' class="subject-card ' + (isAvailable ? 'is-available' : 'is-planned') + '" ' +
+          'data-tone="' + escapeAttr(subject.tone) + '"' + href + '>' +
           '<div class="card-top">' +
             '<span class="subject-icon" aria-hidden="true">' + escapeAttr(subject.icon) + '</span>' +
             '<span class="status-chip">' + escapeAttr(subject.note || 'В планах') + '</span>' +
           '</div>' +
           '<h3 class="card-title">' + escapeAttr(subject.title) + '</h3>' +
           '<p class="card-text">' + escapeAttr(subject.description) + '</p>' +
-        '</article>'
-      ).join('');
+          (isAvailable ? '<span class="card-open">Перейти <span aria-hidden="true">→</span></span>' : '') +
+        '</' + tag + '>';
+      }).join('');
   }
+
+  function renderCustomSubjects() {
+    const section = $('#customSubjectsSection');
+    const grid = $('#customSubjectGrid');
+    const count = $('#customSubjectsCount');
+    if (!section || !grid) return;
+
+    const customSubjects = store.getCustomSubjects();
+    section.hidden = customSubjects.length === 0;
+    if (count) {
+      count.textContent = customSubjects.length + ' ' +
+        plural(customSubjects.length, ['предмет', 'предмета', 'предметов']);
+    }
+
+    grid.innerHTML = customSubjects.map((subject) =>
+      '<a class="subject-card is-custom" data-tone="' + escapeAttr(subject.tone) + '" ' +
+        'data-custom-id="' + escapeAttr(subject.id) + '" ' +
+        'href="subjects/custom.html?id=' + encodeURIComponent(subject.id) + '">' +
+        '<div class="card-top">' +
+          '<span class="subject-icon" aria-hidden="true">' + escapeAttr(subject.icon) + '</span>' +
+          '<span class="status-chip">Мой предмет</span>' +
+        '</div>' +
+        '<h3 class="card-title">' + escapeAttr(subject.title) + '</h3>' +
+        '<p class="card-text">' + escapeAttr(subject.description) + '</p>' +
+        '<span class="card-open">Открыть предмет <span aria-hidden="true">→</span></span>' +
+      '</a>'
+    ).join('');
+  }
+
+  /* ---------- Прогресс ---------- */
 
   function setLabel(setId) {
     const item = setDefinitions.find((set) => set.id === setId);
@@ -62,7 +100,7 @@
   }
 
   function updateHeroStats() {
-    const stats = StudyHub.store.getSubject(RUSSIAN_ID);
+    const stats = store.getSubject(RUSSIAN_ID);
     const answered = $('#heroAnswered');
     const accuracy = $('#heroAccuracy');
     const sessions = $('#heroSessions');
@@ -75,7 +113,7 @@
   }
 
   function updateSummary() {
-    const stats = StudyHub.store.getSubject(RUSSIAN_ID);
+    const stats = store.getSubject(RUSSIAN_ID);
     const total = stats.totals.answered;
     const value = percent(stats.totals.correct, total);
     const ring = $('#dashAccuracyRing');
@@ -97,7 +135,7 @@
   function updateSetStats() {
     const list = $('#dashSetStats');
     if (!list) return;
-    const stats = StudyHub.store.getSubject(RUSSIAN_ID);
+    const stats = store.getSubject(RUSSIAN_ID);
 
     list.innerHTML = setDefinitions.map((definition) => {
       const row = stats.bySet[definition.id] || { answered: 0, correct: 0 };
@@ -115,7 +153,7 @@
   function updateRecent() {
     const list = $('#dashRecent');
     if (!list) return;
-    const stats = StudyHub.store.getSubject(RUSSIAN_ID);
+    const stats = store.getSubject(RUSSIAN_ID);
     const recent = stats.sessions.slice(0, 3);
 
     if (!recent.length) {
@@ -133,24 +171,159 @@
     }).join('');
   }
 
-  function refresh() {
+  /* ---------- Добавление предмета ---------- */
+
+  const subjectDialog = $('#subjectDialog');
+  const subjectForm = $('#subjectForm');
+  const titleInput = $('#newSubjectTitle');
+  const descriptionInput = $('#newSubjectDescription');
+  const iconInput = $('#newSubjectIcon');
+  const formError = $('#subjectFormError');
+  const addSubjectBtn = $('#addSubjectBtn');
+  const subjectFeedback = $('#subjectFeedback');
+  let iconTouched = false;
+  let feedbackTimer = 0;
+
+  function autoIcon(title) {
+    return Array.from(String(title).trim()).slice(0, 2).join('').toUpperCase();
+  }
+
+  function showFormError(message) {
+    if (!formError) return;
+    formError.textContent = message;
+    formError.hidden = false;
+  }
+
+  function clearFormError() {
+    if (!formError) return;
+    formError.hidden = true;
+    formError.textContent = '';
+  }
+
+  function showFeedback(message) {
+    if (!subjectFeedback) return;
+    window.clearTimeout(feedbackTimer);
+    subjectFeedback.textContent = message;
+    subjectFeedback.hidden = false;
+    feedbackTimer = window.setTimeout(() => {
+      subjectFeedback.hidden = true;
+    }, 4500);
+  }
+
+  function openSubjectDialog() {
+    if (!subjectDialog || typeof subjectDialog.showModal !== 'function') {
+      showFeedback('Этот браузер не поддерживает добавление предметов через диалог.');
+      return;
+    }
+    if (subjectDialog.open) return;
+    subjectForm.reset();
+    iconTouched = false;
+    clearFormError();
+    iconInput.value = '';
+    subjectDialog.showModal();
+    titleInput.focus();
+  }
+
+  if (addSubjectBtn) {
+    addSubjectBtn.addEventListener('click', openSubjectDialog);
+  }
+
+  if (titleInput && iconInput) {
+    titleInput.addEventListener('input', () => {
+      if (!iconTouched) iconInput.value = autoIcon(titleInput.value);
+    });
+    iconInput.addEventListener('input', () => {
+      iconTouched = true;
+    });
+  }
+
+  if (subjectDialog) {
+    const close = () => subjectDialog.close();
+    $('#subjectDialogClose')?.addEventListener('click', close);
+    $('#subjectDialogCancel')?.addEventListener('click', close);
+    subjectDialog.addEventListener('click', (event) => {
+      if (event.target === subjectDialog) subjectDialog.close();
+    });
+    subjectDialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      subjectDialog.close();
+    });
+    subjectDialog.addEventListener('close', () => {
+      clearFormError();
+      if (addSubjectBtn) addSubjectBtn.focus();
+    });
+    subjectDialog.addEventListener('cancel', () => {
+      clearFormError();
+    });
+  }
+
+  if (subjectForm) {
+    subjectForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!titleInput) return;
+      const title = titleInput.value.trim();
+      if (!title) {
+        showFormError('Введите название предмета.');
+        titleInput.focus();
+        return;
+      }
+
+      const toneField = subjectForm.querySelector('input[name="tone"]:checked');
+      const result = store.addCustomSubject({
+        title,
+        description: descriptionInput ? descriptionInput.value : '',
+        icon: iconInput ? iconInput.value : '',
+        tone: toneField ? toneField.value : 'clay'
+      });
+
+      if (!result.ok) {
+        if (result.error === 'duplicate') {
+          showFormError('Предмет с таким названием уже есть.');
+        } else if (result.error === 'limit') {
+          showFormError('Достигнут лимит добавленных предметов.');
+        } else {
+          showFormError('Не удалось добавить предмет. Проверьте название.');
+        }
+        titleInput.focus();
+        return;
+      }
+
+      clearFormError();
+      if (subjectDialog) subjectDialog.close();
+      renderCustomSubjects();
+      showFeedback('Предмет «' + result.subject.title + '» добавлен.');
+      window.setTimeout(() => {
+        const card = $('[data-custom-id="' + result.subject.id + '"]');
+        if (card) card.focus();
+      }, 0);
+    });
+  }
+
+  function refreshStats() {
     updateHeroStats();
     updateSummary();
     updateSetStats();
     updateRecent();
   }
 
+  function refreshAfterStoreChange() {
+    renderCustomSubjects();
+    refreshStats();
+  }
+
   function renderAll() {
     renderActiveSubject();
     renderPlannedSubjects();
-    refresh();
+    renderCustomSubjects();
+    refreshStats();
   }
 
   renderAll();
 
-  if (StudyHub.store && StudyHub.store.subscribe) {
-    StudyHub.store.subscribe(refresh);
+  if (store && store.subscribe) {
+    store.subscribe(refreshAfterStoreChange);
   }
 
-  StudyHub.dashboard = { refresh, renderAll };
+  StudyHub.dashboard = { refresh: refreshStats, renderAll, renderCustomSubjects, openSubjectDialog };
 })();

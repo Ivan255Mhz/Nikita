@@ -5,6 +5,8 @@
   const CACHE_KEY = 'polka.cache.v1';
   const SCHEMA_VERSION = 1;
   const MAX_SESSIONS = 12;
+  const MAX_CUSTOM_SUBJECTS = 24;
+  const TONES = ['clay', 'blue', 'green', 'teal', 'amber', 'violet', 'rose'];
 
   const listeners = new Set();
 
@@ -19,9 +21,31 @@
       createdAt: stamp,
       updatedAt: stamp,
       preferences: {
-        difficulty: 'all'
+        difficulty: 'all',
+        language: ''
       },
-      subjects: {}
+      subjects: {},
+      customSubjects: []
+    };
+  }
+
+  function normalizeCustomSubject(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    if (typeof raw.id !== 'string' || !raw.id.startsWith('custom-')) return null;
+
+    const title = String(raw.title || '').trim().slice(0, 48);
+    if (!title) return null;
+
+    const tone = TONES.includes(raw.tone) ? raw.tone : 'clay';
+    const description = String(raw.description || '').trim().slice(0, 140);
+
+    return {
+      id: raw.id,
+      title,
+      description: description || 'Материалы пока не добавлены.',
+      icon: String(raw.icon || '').trim().slice(0, 3) || title.charAt(0).toUpperCase(),
+      tone,
+      createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : now()
     };
   }
 
@@ -103,14 +127,20 @@
       });
     }
 
+    const customSubjects = Array.isArray(raw.customSubjects)
+      ? raw.customSubjects.map(normalizeCustomSubject).filter(Boolean).slice(0, MAX_CUSTOM_SUBJECTS)
+      : [];
+
     return {
       version: SCHEMA_VERSION,
       createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : base.createdAt,
       updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : base.updatedAt,
       preferences: {
-        difficulty: raw.preferences && raw.preferences.difficulty ? raw.preferences.difficulty : 'all'
+        difficulty: raw.preferences && raw.preferences.difficulty ? raw.preferences.difficulty : 'all',
+        language: raw.preferences && typeof raw.preferences.language === 'string' ? raw.preferences.language : ''
       },
-      subjects
+      subjects,
+      customSubjects
     };
   }
 
@@ -229,6 +259,53 @@
     return getSubject(subjectId);
   }
 
+  function getCustomSubjects() {
+    return JSON.parse(JSON.stringify(cache.customSubjects || []));
+  }
+
+  function findCustomSubject(subjectId) {
+    const found = (cache.customSubjects || []).find((subject) => subject.id === subjectId);
+    return found ? JSON.parse(JSON.stringify(found)) : null;
+  }
+
+  function addCustomSubject(payload = {}) {
+    const title = String(payload.title || '').trim().slice(0, 48);
+    if (!title) return { ok: false, error: 'empty-title' };
+    if ((cache.customSubjects || []).length >= MAX_CUSTOM_SUBJECTS) {
+      return { ok: false, error: 'limit' };
+    }
+
+    const normalizedTitle = title.toLocaleLowerCase('ru');
+    const duplicate = (cache.customSubjects || []).some(
+      (subject) => subject.title.toLocaleLowerCase('ru') === normalizedTitle
+    );
+    if (duplicate) return { ok: false, error: 'duplicate' };
+
+    const subject = normalizeCustomSubject({
+      id: 'custom-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7),
+      title,
+      description: payload.description,
+      icon: payload.icon || title.charAt(0).toUpperCase(),
+      tone: payload.tone,
+      createdAt: now()
+    });
+
+    if (!subject) return { ok: false, error: 'invalid' };
+
+    cache.customSubjects = cache.customSubjects || [];
+    cache.customSubjects.push(subject);
+    persist();
+    return { ok: true, subject: JSON.parse(JSON.stringify(subject)) };
+  }
+
+  function removeCustomSubject(subjectId) {
+    const before = (cache.customSubjects || []).length;
+    cache.customSubjects = (cache.customSubjects || []).filter((subject) => subject.id !== subjectId);
+    if (cache.customSubjects.length === before) return false;
+    persist();
+    return true;
+  }
+
   function getPreference(key, fallback) {
     return cache.preferences && cache.preferences[key] !== undefined ? cache.preferences[key] : fallback;
   }
@@ -266,6 +343,10 @@
     touchSubject,
     recordAnswer,
     recordSession,
+    getCustomSubjects,
+    findCustomSubject,
+    addCustomSubject,
+    removeCustomSubject,
     getPreference,
     setPreference,
     resetSubject,

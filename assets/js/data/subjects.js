@@ -25,11 +25,12 @@
       id: 'languages',
       title: 'Языки',
       shortTitle: 'Языки',
-      description: 'Выбор языка и стран с флагами — следующий шаг кабинета.',
+      description: 'Выбор языка и стран с флагами — первый шаг к занятиям.',
       icon: 'Яз',
       tone: 'blue',
-      status: 'planned',
-      note: 'Следующий этап'
+      status: 'preview',
+      href: 'subjects/languages/',
+      note: 'Выбор языка'
     },
     {
       id: 'math',
